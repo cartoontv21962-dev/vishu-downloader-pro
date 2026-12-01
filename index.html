@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>VISHU DOWNLOADER PRO</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#090817;
+color:white;
+min-height:100vh;
+}
+
+header{
+padding:22px 15px;
+text-align:center;
+background:#111027;
+border-bottom:1px solid #30285c;
+}
+
+.logo{
+font-size:25px;
+font-weight:900;
+letter-spacing:1px;
+color:#a78bfa;
+}
+
+.logo span{
+color:white;
+}
+
+header p{
+color:#aaa5c5;
+font-size:12px;
+margin-top:8px;
+}
+
+.container{
+width:92%;
+max-width:680px;
+margin:55px auto;
+}
+
+.hero{
+text-align:center;
+margin-bottom:35px;
+}
+
+.hero h1{
+font-size:34px;
+margin-bottom:14px;
+}
+
+.hero h1 span{
+color:#a78bfa;
+}
+
+.hero p{
+color:#aaa5c5;
+font-size:15px;
+line-height:1.7;
+}
+
+.card{
+background:linear-gradient(145deg,#191635,#100f24);
+padding:28px;
+border-radius:24px;
+border:1px solid #393064;
+box-shadow:0 15px 50px #0008;
+}
+
+label{
+display:block;
+font-size:15px;
+font-weight:bold;
+margin-bottom:14px;
+}
+
+input{
+width:100%;
+padding:18px;
+border-radius:13px;
+border:1px solid #51467e;
+background:#0c0b1c;
+color:white;
+font-size:15px;
+outline:none;
+}
+
+input:focus{
+border-color:#a78bfa;
+}
+
+button{
+width:100%;
+padding:17px;
+margin-top:18px;
+border:0;
+border-radius:13px;
+background:linear-gradient(90deg,#8b5cf6,#6366f1);
+color:white;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:active{
+transform:scale(.98);
+}
+
+#status{
+text-align:center;
+margin-top:20px;
+color:#c4b5fd;
+font-size:14px;
+line-height:1.6;
+}
+
+.platforms{
+margin-top:35px;
+}
+
+.platforms h2{
+text-align:center;
+font-size:22px;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+
+.item{
+background:#17152e;
+border:1px solid #30285c;
+padding:22px 10px;
+border-radius:16px;
+text-align:center;
+font-size:15px;
+}
+
+.item span{
+display:block;
+font-size:26px;
+margin-bottom:10px;
+}
+
+footer{
+text-align:center;
+padding:30px 15px;
+color:#817b9d;
+font-size:13px;
+line-height:1.8;
+}
+
+@media(max-width:450px){
+.hero h1{
+font-size:27px;
+}
+.card{
+padding:21px;
+}
+.logo{
+font-size:21px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">VISHU <span>DOWNLOADER PRO</span></div>
+<p>आपका अपना वीडियो डाउनलोड प्लेटफॉर्म</p>
+</header>
+
+<div class="container">
+
+<div class="hero">
+<h1>वीडियो <span>डाउनलोड करें</span></h1>
+<p>अपना वीडियो लिंक नीचे डालें और उपलब्ध आधिकारिक डाउनलोड विकल्प देखें।</p>
+</div>
+
+<div class="card">
+
+<label for="videoURL">वीडियो लिंक यहाँ डालें</label>
+
+<input
+type="url"
+id="videoURL"
+placeholder="यहाँ वीडियो लिंक पेस्ट करें..."
+>
+
+<button onclick="checkVideo()">
+वीडियो चेक करें
+</button>
+
+<div id="status">
+आपका लिंक चेक करने के लिए तैयार है।
+</div>
+
+</div>
+
+<div class="platforms">
+
+<h2>सपोर्टेड प्लेटफॉर्म</h2>
+
+<div class="grid">
+
+<div class="item">
+<span>📸</span>
+इंस्टाग्राम
+</div>
+
+<div class="item">
+<span>🎵</span>
+टिकटॉक
+</div>
+
+<div class="item">
+<span>📘</span>
+फेसबुक
+</div>
+
+<div class="item">
+<span>🎬</span>
+रेडनोट
+</div>
+
+</div>
+</div>
+
+</div>
+
+<footer>
+© 2026 VISHU DOWNLOADER PRO
+<br>
+सुरक्षित और अनुमति प्राप्त वीडियो डाउनलोड के लिए।
+</footer>
+
+<script>
+function checkVideo(){
+
+const url=document.getElementById("videoURL").value.trim();
+const status=document.getElementById("status");
+
+if(!url){
+status.textContent="कृपया पहले वीडियो लिंक डालें।";
+return;
+}
+
+try{
+
+const parsed=new URL(url);
+
+if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){
+throw new Error();
+}
+
+status.textContent="लिंक प्राप्त हुआ। डाउनलोड उपलब्धता सर्वर पर जाँची जाएगी।";
+
+}catch(error){
+
+status.textContent="कृपया सही वीडियो लिंक डालें।";
+
+}
+
+}
+</script>
+
+</body>
+</html>
